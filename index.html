@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>K-Experience</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#FAFAFA;--wh:#FFF;--bk:#111;--tx:#222;--sub:#666;--lt:#999;--bd:#EBEBEB;
+--blue:#2B5CFF;--coral:#FF5154;--yellow:#FFD240;--green:#00D68F;--purple:#8B5CF6;--pink:#FF6B9D;
+--grad:linear-gradient(135deg,#2B5CFF,#8B5CF6);
+--r:16px;--rl:20px;--rxl:28px;
+--sab:env(safe-area-inset-bottom,0px)
+}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{font-family:'Noto Sans KR','Outfit',sans-serif;background:var(--bg);color:var(--tx);line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased;max-width:480px;margin:0 auto;position:relative}
+@media(min-width:481px){body{box-shadow:0 0 60px rgba(0,0,0,.08);min-height:100vh;border-left:1px solid var(--bd);border-right:1px solid var(--bd)}html{background:#E8E8E8}}
+.tb{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:100;background:rgba(250,250,250,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;transition:.3s}
+.tb.sc{box-shadow:0 1px 12px rgba(0,0,0,.06)}
+.tb-logo{font-weight:800;font-size:1.15rem;color:var(--bk);display:flex;align-items:center;gap:6px;text-decoration:none;font-family:'Outfit',sans-serif}
+.tb-k{width:28px;height:28px;border-radius:8px;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.85rem}
+.tb-r{display:flex;gap:10px}
+.tb-ic{width:38px;height:38px;border-radius:50%;background:var(--wh);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:1rem;cursor:pointer}
+.tb-ic:active{transform:scale(.92)}
+.bn{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:200;background:rgba(255,255,255,.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--bd);padding:6px 0 calc(6px + var(--sab));display:flex;justify-content:space-around}
+.bn-i{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:.62rem;font-weight:600;color:var(--lt);text-decoration:none;padding:6px 10px;border-radius:12px;transition:.2s;cursor:pointer}
+.bn-i.act{color:var(--blue)}
+.bn-i:active{transform:scale(.9)}
+.bn-ic{font-size:1.2rem;line-height:1}
+.ct{padding:68px 0 85px}
+.px{padding-left:20px;padding-right:20px}
+.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sh-t{font-size:1.1rem;font-weight:800;letter-spacing:-.5px;color:var(--bk)}
+.sh-m{font-size:.8rem;font-weight:600;color:var(--blue);text-decoration:none;cursor:pointer}
+.main-cta{margin:16px 20px 20px;border-radius:var(--rxl);overflow:hidden;cursor:pointer;position:relative}
+.main-cta:active{transform:scale(.98);transition:.15s}
+.main-cta-bg{background:linear-gradient(135deg,#2B5CFF 0%,#7C3AED 40%,#FF6B9D 100%);padding:18px 16px 14px;position:relative}
+.main-cta-bg::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23fff' fill-opacity='.04'%3E%3Ccircle cx='20' cy='20' r='1.5'/%3E%3C/g%3E%3C/svg%3E") repeat}
+.mc-header{display:flex;align-items:center;gap:8px;margin-bottom:12px;position:relative;z-index:1}
+.mc-header-icon{width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0}
+.mc-header-title{font-size:.82rem;font-weight:800;color:#fff;letter-spacing:-.2px}
+.mc-header-title span{font-weight:500;opacity:.7}
+.mc-chat{position:relative;z-index:1}
+.mc-bubble-ai{background:rgba(255,255,255,.13);backdrop-filter:blur(10px);border-radius:14px 14px 14px 4px;padding:10px 12px;margin-bottom:8px;max-width:85%;display:flex;gap:8px;align-items:flex-start}
+.mc-ai-avatar{width:24px;height:24px;border-radius:7px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:.7rem;flex-shrink:0}
+.mc-ai-msg{font-size:.78rem;font-weight:500;color:#fff;line-height:1.4;flex:1}
+.mc-ai-msg strong{font-weight:700}
+.mc-bubble-user{background:rgba(255,255,255,.92);border-radius:14px 14px 4px 14px;padding:8px 12px;margin-left:auto;max-width:65%;margin-bottom:10px;font-size:.75rem;font-weight:600;color:var(--blue);text-align:right}
+.mc-input-fake{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.35);border-radius:100px;padding:10px 12px;animation:inputPulse 2s ease-in-out infinite}
+@keyframes inputPulse{0%,100%{border-color:rgba(255,255,255,.35);box-shadow:0 0 0 0 rgba(255,255,255,0)}50%{border-color:rgba(255,255,255,.55);box-shadow:0 0 12px rgba(255,255,255,.15)}}
+.mc-input-text{flex:1;font-size:.78rem;color:rgba(255,255,255,.85);font-weight:700}
+.mc-input-send{width:28px;height:28px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0}
+.mc-typing-banner{display:flex;gap:4px;align-items:center;padding:0 0 0 32px;margin-bottom:8px}
+.mc-typing-banner-dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.5);animation:bTypeDot 1.4s infinite}
+.mc-typing-banner-dot:nth-child(2){animation-delay:.2s}
+.mc-typing-banner-dot:nth-child(3){animation-delay:.4s}
+@keyframes bTypeDot{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+.mc-flow{display:flex;gap:4px;margin-top:10px;position:relative;z-index:1}
+.mc-flow-step{flex:1;display:flex;align-items:center;gap:3px;font-size:.58rem;font-weight:600;color:rgba(255,255,255,.5)}
+.mc-flow-step .mc-fs-num{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.13);display:flex;align-items:center;justify-content:center;font-size:.48rem;font-weight:800;color:rgba(255,255,255,.7);flex-shrink:0}
+/* BANNER CAROUSEL */
+.banner-carousel{margin:16px 20px 20px;position:relative;overflow:hidden;border-radius:var(--rxl)}
+.banner-track{display:flex;transition:transform .4s cubic-bezier(.25,.8,.25,1);width:200%}
+.banner-slide{width:50%;flex-shrink:0;border-radius:var(--rxl);overflow:hidden;cursor:pointer}
+.banner-slide:active{opacity:.95}
+.banner-slide>div{display:flex;flex-direction:column;min-height:100%}
+.banner-dots{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:2}
+.banner-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35);transition:.3s}
+.banner-dot.act{background:#fff;width:18px;border-radius:4px}
+/* WORLDCUP BANNER SLIDE */
+.wc-event-bg{background:linear-gradient(135deg,#FF5154 0%,#FF6B9D 40%,#8B5CF6 100%);padding:18px 16px 14px;position:relative;overflow:hidden;flex:1;display:flex;flex-direction:column;justify-content:center}
+.wc-event-bg::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23fff' fill-opacity='.05'%3E%3Ccircle cx='20' cy='20' r='1.5'/%3E%3C/g%3E%3C/svg%3E") repeat}
+.wc-ev-badge{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);padding:4px 12px;border-radius:100px;font-size:.65rem;font-weight:800;color:#fff;margin-bottom:10px;position:relative;z-index:1}
+.wc-ev-title{font-size:1.1rem;font-weight:800;color:#fff;line-height:1.25;margin-bottom:6px;position:relative;z-index:1;letter-spacing:-.3px}
+.wc-ev-desc{font-size:.76rem;color:rgba(255,255,255,.7);line-height:1.5;margin-bottom:14px;position:relative;z-index:1}
+.wc-ev-preview{display:flex;justify-content:center;gap:10px;margin-bottom:12px;position:relative;z-index:1}
+.wc-ev-star{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 16px;border-radius:14px;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.2)}
+.wc-ev-star-emoji{font-size:1.6rem}
+.wc-ev-star-name{font-size:.72rem;font-weight:700;color:#fff}
+.wc-ev-vs{font-size:.85rem;font-weight:800;color:rgba(255,255,255,.5);align-self:center;position:relative;z-index:1}
+.wc-ev-cta{font-size:.82rem;font-weight:700;color:#fff;text-align:center;position:relative;z-index:1;padding:10px;background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.3);border-radius:100px}
+/* LISTING PAGE */
+.ls-tabs{display:flex;border-bottom:2px solid var(--bd);padding:0 16px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ls-tabs::-webkit-scrollbar{display:none}
+.ls-tab{flex-shrink:0;padding:12px 14px;font-size:.85rem;font-weight:600;color:var(--lt);cursor:pointer;position:relative;white-space:nowrap}
+.ls-tab.act{color:var(--bk)}
+.ls-tab.act::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px;background:var(--bk)}
+.ls-tab .ls-new{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--coral);margin-left:3px;vertical-align:top}
+.ls-filters{display:flex;gap:8px;padding:12px 16px;overflow-x:auto;scrollbar-width:none}
+.ls-filters::-webkit-scrollbar{display:none}
+.ls-filter{flex-shrink:0;padding:8px 14px;border-radius:100px;border:1.5px solid var(--bd);background:var(--wh);font-family:inherit;font-size:.78rem;font-weight:600;color:var(--sub);cursor:pointer;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.ls-filter:active{transform:scale(.95)}
+.ls-filter.act{background:var(--bk);color:#fff;border-color:var(--bk)}
+.ls-count{display:flex;justify-content:space-between;align-items:center;padding:8px 16px 12px}
+.ls-count-num{font-size:.82rem;font-weight:700;color:var(--bk)}
+.ls-count-sort{font-size:.78rem;font-weight:600;color:var(--sub);display:flex;align-items:center;gap:4px;cursor:pointer}
+.ls-list{padding:0 16px 16px;display:flex;flex-direction:column;gap:14px}
+.ls-card{display:flex;gap:12px;cursor:pointer}
+.ls-card:active{opacity:.85}
+.ls-card-img{width:130px;height:130px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:3rem;position:relative}
+.ls-card-badge{position:absolute;top:8px;left:8px;padding:3px 8px;border-radius:6px;font-size:.6rem;font-weight:700;color:#fff}
+.ls-card-heart{position:absolute;bottom:8px;right:8px;font-size:1.1rem;cursor:pointer}
+.ls-card-info{flex:1;display:flex;flex-direction:column;justify-content:center;padding:4px 0}
+.ls-card-loc{font-size:.7rem;color:var(--lt);margin-bottom:2px}
+.ls-card-name{font-size:.88rem;font-weight:700;color:var(--bk);line-height:1.35;margin-bottom:6px}
+.ls-card-price{font-size:.9rem;font-weight:800;color:var(--coral);margin-bottom:2px}
+.ls-card-price .ls-old{font-size:.75rem;font-weight:400;color:var(--lt);text-decoration:line-through;margin-left:4px}
+.ls-card-rating{font-size:.75rem;font-weight:600;color:var(--bk);margin-bottom:6px}
+.ls-card-rating span{color:var(--lt);font-weight:400}
+.ls-card-tags{display:flex;gap:4px}
+.ls-card-tag{padding:3px 8px;border-radius:6px;font-size:.62rem;font-weight:600;border:1px solid var(--bd);color:var(--sub)}
+.ls-card-tag.blue{border-color:var(--blue);color:var(--blue)}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 20px 20px}
+.cat-item{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 4px;border-radius:16px;background:var(--wh);border:1px solid rgba(0,0,0,.04);cursor:pointer;transition:.2s;position:relative}
+.cat-item:active{transform:scale(.93)}
+.cat-ic{font-size:1.6rem;line-height:1}
+.cat-nm{font-size:.68rem;font-weight:600;color:var(--sub);text-align:center;line-height:1.2}
+.cat-badge{position:absolute;top:4px;right:8px;font-size:.55rem;font-weight:700;padding:2px 5px;border-radius:4px;color:#fff}
+.cat-hot{background:var(--coral)}.cat-new{background:var(--green)}.cat-best{background:var(--blue)}
+.kw-scroll{display:flex;gap:8px;overflow-x:auto;padding:0 20px 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.kw-scroll::-webkit-scrollbar{display:none}
+.kw-pill{flex-shrink:0;display:flex;align-items:center;gap:5px;padding:9px 16px;border-radius:100px;font-size:.82rem;font-weight:600;cursor:pointer;white-space:nowrap;border:1.5px solid var(--bd);background:var(--wh);color:var(--sub)}
+.kw-pill:active{transform:scale(.95)}
+.kw-pill.hot{background:var(--coral);color:#fff;border-color:var(--coral)}
+.pkg-scroll{display:flex;gap:12px;overflow-x:auto;padding:0 20px 24px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory}
+.pkg-scroll::-webkit-scrollbar{display:none}
+.pkg{flex-shrink:0;width:280px;background:var(--wh);border-radius:var(--rl);overflow:hidden;border:1px solid rgba(0,0,0,.04);scroll-snap-align:start;cursor:pointer}
+.pkg:active{transform:scale(.97)}
+.pkg-img{position:relative;height:150px;display:flex;align-items:center;justify-content:center;font-size:3rem}
+.pi1{background:linear-gradient(135deg,#dbeafe,#fce7f3)}.pi2{background:linear-gradient(135deg,#fef3c7,#d1fae5)}.pi3{background:linear-gradient(135deg,#ede9fe,#fecdd3)}
+.pkg-tag{position:absolute;top:10px;left:10px;padding:4px 10px;border-radius:100px;font-size:.68rem;font-weight:700;background:var(--blue);color:#fff}
+.pkg-save{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.9);border:0;font-size:.9rem;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.pkg-info{padding:14px}
+.pkg-label{font-size:.68rem;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.pkg-name{font-size:.95rem;font-weight:700;color:var(--bk);margin-bottom:4px;line-height:1.3}
+.pkg-items{font-size:.76rem;color:var(--lt);line-height:1.5;margin-bottom:10px}
+.pkg-bot{display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid var(--bd)}
+.pkg-ml{display:flex;align-items:center;gap:6px;font-size:.76rem;color:var(--lt)}
+.pkg-rt{font-weight:700;color:var(--bk)}
+.pkg-price{font-size:.95rem;font-weight:700;color:var(--bk)}
+.pkg-price .fr{font-size:.7rem;font-weight:400;color:var(--lt)}
+.vlog-banner{margin:0 20px 20px;border-radius:var(--rl);overflow:hidden;cursor:pointer}
+.vlog-banner:active{transform:scale(.98)}
+/* VLOG EVENT SLIDE */
+.vlog-event-bg{background:linear-gradient(135deg,#0f0f1a 0%,#1a1035 40%,#2d1b4e 100%);padding:18px 16px 14px;position:relative;overflow:hidden;flex:1;display:flex;flex-direction:column;justify-content:center}
+.vlog-event-bg::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23fff' fill-opacity='.03'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/svg%3E") repeat}
+.ve-badge{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,var(--coral),#ff8a5c);padding:4px 12px;border-radius:100px;font-size:.65rem;font-weight:800;color:#fff;position:relative;z-index:1;letter-spacing:.5px}
+.ve-title{font-size:1.05rem;font-weight:700;color:#fff;line-height:1.3;margin-bottom:6px;position:relative;z-index:1;letter-spacing:-.3px}
+.ve-title strong{font-weight:900;background:linear-gradient(90deg,var(--yellow),#ff8a5c);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.ve-desc{font-size:.72rem;color:rgba(255,255,255,.5);line-height:1.4;margin-bottom:10px;position:relative;z-index:1}
+.ve-flow{display:flex;align-items:center;gap:3px;margin-bottom:10px;position:relative;z-index:1}
+.ve-flow-step{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 6px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);flex:1}
+.ve-flow-step span{font-size:.85rem}
+.ve-flow-step{font-size:.55rem;font-weight:600;color:rgba(255,255,255,.6)}
+.ve-flow-arrow{color:rgba(255,255,255,.25);font-size:.6rem;flex-shrink:0}
+.ve-target{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px 12px;margin-bottom:10px;position:relative;z-index:1}
+.ve-target-label{font-size:.68rem;font-weight:800;color:var(--yellow);margin-bottom:6px}
+.ve-target-items{display:flex;flex-direction:column;gap:3px}
+.ve-target-item{font-size:.72rem;font-weight:600;color:rgba(255,255,255,.85);display:flex;align-items:center;gap:5px}
+.ve-check{color:var(--green);font-weight:800;font-size:.75rem}
+.ve-cta-text{font-size:.78rem;font-weight:700;color:#fff;text-align:center;position:relative;z-index:1;padding:9px;background:linear-gradient(135deg,var(--blue),var(--purple));border-radius:100px}
+.ve-cta-text strong{color:var(--yellow)}
+.items{display:flex;flex-direction:column;gap:12px;padding-bottom:20px}
+.item{display:flex;gap:12px;background:var(--wh);border-radius:var(--r);padding:12px;border:1px solid rgba(0,0,0,.04);cursor:pointer}
+.item:active{transform:scale(.98)}
+.item-img{width:95px;height:95px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:2.2rem}
+.ii1{background:linear-gradient(135deg,#fef3c7,#fce7f3)}.ii2{background:linear-gradient(135deg,#d1fae5,#dbeafe)}.ii3{background:linear-gradient(135deg,#ede9fe,#fecdd3)}.ii4{background:linear-gradient(135deg,#dbeafe,#d1fae5)}.ii5{background:linear-gradient(135deg,#fecdd3,#fef9c3)}.ii6{background:linear-gradient(135deg,#cffafe,#ede9fe)}
+.item-info{flex:1;display:flex;flex-direction:column;justify-content:center}
+.item-cat{font-size:.65rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.item-name{font-size:.88rem;font-weight:700;color:var(--bk);line-height:1.3;margin-bottom:2px}
+.item-loc{font-size:.72rem;color:var(--lt)}
+.item-bot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:4px}
+.item-rating{font-size:.72rem;font-weight:600;color:var(--bk)}
+.item-price{font-size:.85rem;font-weight:700;color:var(--bk)}
+.shorts-scroll{display:flex;gap:10px;overflow-x:auto;padding:0 20px 24px;scrollbar-width:none}
+.shorts-scroll::-webkit-scrollbar{display:none}
+.short-card{flex-shrink:0;width:120px;cursor:pointer}
+.short-card:active{transform:scale(.95)}
+.short-thumb{width:120px;height:180px;border-radius:14px;position:relative;overflow:hidden}
+.st1{background:linear-gradient(180deg,#dbeafe,#8b5cf6)}.st2{background:linear-gradient(180deg,#fce7f3,#f43f5e)}.st3{background:linear-gradient(180deg,#d1fae5,#2563eb)}.st4{background:linear-gradient(180deg,#fef3c7,#f97316)}
+.short-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;font-size:.8rem;color:#fff}
+.short-views{position:absolute;bottom:8px;left:8px;font-size:.6rem;font-weight:600;color:#fff;background:rgba(0,0,0,.3);padding:2px 6px;border-radius:4px}
+.short-title{font-size:.72rem;font-weight:600;color:var(--tx);margin-top:8px;line-height:1.3}
+.foot{padding:20px 20px calc(90px + var(--sab));text-align:center}
+.foot-logo{font-weight:800;font-size:1rem;color:var(--bk);display:flex;align-items:center;gap:6px;justify-content:center;margin-bottom:6px;font-family:'Outfit',sans-serif}
+.foot p{font-size:.72rem;color:var(--lt);margin-bottom:12px}
+.foot-links{display:flex;justify-content:center;gap:16px;margin-bottom:8px}
+.foot-links a{font-size:.75rem;color:var(--sub);text-decoration:none;font-weight:500}
+.foot-copy{font-size:.68rem;color:var(--lt)}
+.divider{height:8px;background:var(--bg);margin:4px 0}
+.rv{opacity:0;transform:translateY(20px);transition:.6s cubic-bezier(.16,1,.3,1)}
+.rv.vis{opacity:1;transform:translateY(0)}
+.chat-screen{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;bottom:52px;z-index:90;background:var(--bg);display:none;flex-direction:column}
+.chat-screen.open{display:flex}
+.chat-top{display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--wh);border-bottom:1px solid var(--bd)}
+.chat-back{width:36px;height:36px;border-radius:50%;border:0;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:1.1rem;cursor:pointer}
+.chat-back:active{transform:scale(.9)}
+.chat-top-info{flex:1}
+.chat-top-name{font-size:.9rem;font-weight:700;color:var(--bk);display:flex;align-items:center;gap:5px}
+.chat-top-name .online{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.chat-top-sub{font-size:.68rem;color:var(--lt)}
+.chat-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px}
+.chat-input-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--wh);border-top:1px solid var(--bd)}
+.chat-input{flex:1;border:1.5px solid var(--bd);border-radius:100px;padding:10px 16px;font-family:inherit;font-size:.85rem;outline:none;background:var(--bg);color:var(--tx)}
+.chat-input::placeholder{color:var(--lt)}
+.chat-input:focus{border-color:var(--blue)}
+.chat-send-btn{width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;border:0;display:flex;align-items:center;justify-content:center;font-size:1rem;cursor:pointer;flex-shrink:0}
+.chat-send-btn:active{transform:scale(.9)}
+.cb-ai{max-width:82%;display:flex;gap:8px;align-items:flex-start;animation:msgIn .35s ease}
+.cb-ai-av{width:30px;height:30px;border-radius:10px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:.8rem;flex-shrink:0;color:#fff}
+.cb-ai-bubble{background:var(--wh);border:1px solid var(--bd);border-radius:4px 16px 16px 16px;padding:12px 14px}
+.cb-ai-bubble p{font-size:.85rem;color:var(--tx);line-height:1.5}
+.cb-ai-bubble p strong{font-weight:700}
+.cb-user{max-width:75%;margin-left:auto;animation:msgIn .35s ease}
+.cb-user-bubble{background:var(--blue);color:#fff;border-radius:16px 16px 4px 16px;padding:10px 14px;font-size:.85rem;font-weight:600;text-align:right}
+.cb-options{display:flex;flex-wrap:wrap;gap:6px;animation:msgIn .4s ease}
+.cb-opt{padding:10px 16px;border-radius:100px;border:1.5px solid var(--bd);background:var(--wh);font-family:inherit;font-size:.82rem;font-weight:600;color:var(--sub);cursor:pointer;transition:.15s}
+.cb-opt:active{transform:scale(.93)}
+.cb-multi-wrap{display:flex;flex-direction:column;gap:6px;animation:msgIn .4s ease}
+.cb-multi-opts{display:flex;flex-wrap:wrap;gap:6px}
+.cb-multi-opt{padding:10px 16px;border-radius:100px;border:1.5px solid var(--bd);background:var(--wh);font-family:inherit;font-size:.82rem;font-weight:600;color:var(--sub);cursor:pointer;transition:.15s}
+.cb-multi-opt.sel{background:var(--blue);color:#fff;border-color:var(--blue)}
+.cb-multi-opt:active{transform:scale(.93)}
+.cb-multi-submit{margin-top:6px;background:var(--bk);color:#fff;border:0;padding:12px 20px;border-radius:100px;font-family:inherit;font-size:.85rem;font-weight:700;cursor:pointer;align-self:flex-start}
+.cb-multi-submit:active{transform:scale(.95)}
+.cb-wc{animation:msgIn .4s ease;max-width:92%}
+.cb-wc-round{font-size:.75rem;font-weight:700;color:var(--sub);text-align:center;margin-bottom:10px}
+.cb-wc-round span{color:var(--blue)}
+.cb-wc-vs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cb-wc-card{padding:18px 10px;border-radius:var(--r);border:2px solid var(--bd);text-align:center;cursor:pointer;transition:.15s;background:var(--wh)}
+.cb-wc-card:active{transform:scale(.93);border-color:var(--blue);background:#EEF2FF}
+.cb-wc-card-emoji{font-size:2rem;margin-bottom:4px}
+.cb-wc-card-name{font-size:.88rem;font-weight:700}
+.cb-wc-card-style{font-size:.68rem;color:var(--lt);margin-top:2px}
+.cb-map{animation:msgIn .4s ease;width:100%}
+.cb-map-card{border-radius:var(--rl);overflow:hidden;border:1px solid var(--bd);background:var(--wh)}
+.cb-map-visual{height:180px;background:linear-gradient(135deg,#e8f0fe,#d1fae5);position:relative}
+.map-pin{position:absolute;display:flex;flex-direction:column;align-items:center;cursor:pointer;transition:.2s}
+.map-pin:hover{transform:scale(1.15)}
+.map-pin-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.map-pin-label{font-size:.55rem;font-weight:700;color:var(--bk);margin-top:2px;white-space:nowrap;background:var(--wh);padding:1px 5px;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.map-route{position:absolute;inset:0;pointer-events:none}
+.cb-map-timeline{padding:16px}
+.cb-map-title{display:flex;align-items:center;gap:6px;margin-bottom:12px}
+.cb-map-title-emoji{font-size:1.2rem}
+.cb-map-title h3{font-size:1rem;font-weight:800;letter-spacing:-.3px}
+.cb-map-title span{font-size:.7rem;font-weight:600;color:var(--lt)}
+.mt-item{display:flex;gap:12px;padding:10px 0;position:relative}
+.mt-item:not(:last-child){border-bottom:1px solid var(--bd)}
+.mt-item:not(:last-child)::before{content:'';position:absolute;left:23px;top:38px;bottom:-2px;width:2px;background:var(--bd)}
+.mt-time{width:46px;flex-shrink:0;text-align:center}
+.mt-time-h{font-size:.78rem;font-weight:700;color:var(--blue)}
+.mt-dot{width:10px;height:10px;border-radius:50%;background:var(--blue);margin:4px auto 0;position:relative;z-index:1}
+.mt-content{flex:1}
+.mt-name{font-size:.85rem;font-weight:700;color:var(--bk);margin-bottom:2px}
+.mt-desc{font-size:.72rem;color:var(--lt);line-height:1.4}
+.mt-tag{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:100px;font-size:.6rem;font-weight:700;background:#EEF2FF;color:var(--blue)}
+.cb-map-cta{margin:0 16px 16px;display:flex;flex-direction:column;gap:8px}
+.cb-map-book{background:var(--blue);color:#fff;border:0;padding:14px;border-radius:100px;font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer}
+.cb-map-book:active{transform:scale(.97)}
+.cb-map-retry{background:0;color:var(--sub);border:1.5px solid var(--bd);padding:12px;border-radius:100px;font-family:inherit;font-size:.85rem;font-weight:600;cursor:pointer;text-align:center}
+.cb-typing{display:flex;gap:8px;align-items:flex-start;max-width:82%}
+.cb-typing-dots{display:flex;gap:4px;padding:12px 16px;background:var(--wh);border:1px solid var(--bd);border-radius:4px 16px 16px 16px}
+.cb-typing-dot{width:6px;height:6px;border-radius:50%;background:var(--lt);animation:tdot 1.4s infinite}
+.cb-typing-dot:nth-child(2){animation-delay:.2s}
+.cb-typing-dot:nth-child(3){animation-delay:.4s}
+@keyframes tdot{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+@keyframes msgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<div class="tb" id="tb"><a href="#" class="tb-logo"><span class="tb-k">K</span>Experience</a><div class="tb-r"><div class="tb-ic">🔔</div><div class="tb-ic">👤</div></div></div>
+<div class="ct" id="homeScreen">
+
+<div class="banner-carousel rv" id="bannerCarousel">
+  <div class="banner-track" id="bannerTrack">
+    <!-- SLIDE 1: AI K-Culture Day Planner -->
+    <div class="banner-slide" onclick="openChat()">
+      <div class="main-cta-bg">
+        <div class="mc-header"><div class="mc-header-icon">🤖</div><div class="mc-header-title">AI K-Culture 데이 플래너 <span>· AI 추천</span></div></div>
+        <div class="mc-chat">
+          <div class="mc-bubble-ai"><div class="mc-ai-avatar">✨</div><div class="mc-ai-msg">좋아하는 <strong>K-컬처</strong>를 알려주세요! 서울에서의 완벽한 하루를 설계해 드릴게요 🇰🇷</div></div>
+          <div class="mc-bubble-user">제니 스타일 메이크오버 하고 싶어요! 💄</div>
+          <div class="mc-typing-banner"><span class="mc-typing-banner-dot"></span><span class="mc-typing-banner-dot"></span><span class="mc-typing-banner-dot"></span></div>
+          <div class="mc-input-fake"><span class="mc-input-text">AI에게 하고 싶은 K-체험을 얘기하면 여행 계획을 짜줘요!</span><span class="mc-input-send">→</span></div>
+        </div>
+      </div>
+    </div>
+    <!-- SLIDE 2: K-Star 이상형 월드컵 -->
+    <div class="banner-slide" onclick="openWorldcup()">
+      <div class="wc-event-bg">
+        <div class="wc-ev-badge">🏆 TEST</div>
+        <div class="wc-ev-title">K-Star 이상형 월드컵</div>
+        <div class="wc-ev-desc">나의 K-스타 스타일을 찾고,<br>스타가 다니는 곳을 추천받으세요!</div>
+        <div class="wc-ev-preview">
+          <div class="wc-ev-star"><div class="wc-ev-star-emoji">💎</div><div class="wc-ev-star-name">JENNIE</div></div>
+          <div class="wc-ev-vs">VS</div>
+          <div class="wc-ev-star"><div class="wc-ev-star-emoji">🌸</div><div class="wc-ev-star-name">IU</div></div>
+          <div class="wc-ev-vs">VS</div>
+          <div class="wc-ev-star"><div class="wc-ev-star-emoji">🔥</div><div class="wc-ev-star-name">LISA</div></div>
+          <div class="wc-ev-vs">VS</div>
+          <div class="wc-ev-star"><div class="wc-ev-star-emoji">💜</div><div class="wc-ev-star-name">V</div></div>
+        </div>
+        <div class="wc-ev-cta">나의 K-Star 스타일 찾기 →</div>
+      </div>
+    </div>
+  </div>
+  <div class="banner-dots"><span class="banner-dot act"></span><span class="banner-dot"></span></div>
+</div>
+
+<div class="px"><div class="sh rv"><div class="sh-t">✨ 어떤 경험을 해보고 싶으세요?</div><div class="sh-m" onclick="openListing()">전체보기 ›</div></div></div>
+<div class="cat-grid rv">
+  <div class="cat-item" onclick="openListing('뷰티')"><span class="cat-badge cat-hot">HOT</span><span class="cat-ic">💄</span><span class="cat-nm">스타<br>메이크업</span></div>
+  <div class="cat-item" onclick="openListing('K-Pop')"><span class="cat-ic">💃</span><span class="cat-nm">아이돌<br>댄스 배우기</span></div>
+  <div class="cat-item" onclick="openListing('촬영')"><span class="cat-badge cat-best">BEST</span><span class="cat-ic">📸</span><span class="cat-nm">K-스타일<br>화보 촬영</span></div>
+  <div class="cat-item" onclick="openListing('푸드')"><span class="cat-badge cat-new">NEW</span><span class="cat-ic">🎬</span><span class="cat-nm">드라마<br>촬영지 투어</span></div>
+  <div class="cat-item" onclick="openListing('푸드')"><span class="cat-ic">🍜</span><span class="cat-nm">현지인처럼<br>먹기</span></div>
+  <div class="cat-item" onclick="openListing('뷰티')"><span class="cat-ic">✂️</span><span class="cat-nm">K-스타<br>헤어 스타일링</span></div>
+  <div class="cat-item" onclick="openListing('K-Pop')"><span class="cat-ic">🎤</span><span class="cat-nm">K-Pop<br>녹음 체험</span></div>
+  <div class="cat-item" onclick="openListing('웰니스')"><span class="cat-ic">🧖</span><span class="cat-nm">찜질방<br>체험</span></div>
+</div>
+
+<div class="px"><div class="sh rv"><div class="sh-t">🔥 인기 패키지</div><div class="sh-m" onclick="openListing('인기 패키지')">전체보기 ›</div></div></div>
+<div class="pkg-scroll rv">
+  <div class="pkg" onclick="openDetail('pkg','K-스타 글로우업 데이','₩249,000','💃💄📸','헤어 → 메이크업 → 화보 촬영 → 카페 투어','★ 4.9 · 6시간 · 강남','원데이 패키지','청담 유명 살롱에서 셀럽 헤어 스타일링을 받고, 강남 최고의 메이크업 아티스트에게 K-스타 메이크업을 받은 후, 성수 스튜디오에서 프로 포토그래퍼와 화보를 촬영합니다. 마지막으로 제니가 방문한 트렌디 카페에서 여유로운 시간을 보내세요.')"><div class="pkg-img pi1">💃💄📸<span class="pkg-tag">ONE DAY</span><button class="pkg-save" onclick="event.stopPropagation();toggleSave(this)">♡</button></div><div class="pkg-info"><div class="pkg-label">원데이 패키지</div><div class="pkg-name">K-스타 글로우업 데이</div><div class="pkg-items">헤어 → 메이크업 → 화보 촬영 → 카페 투어</div><div class="pkg-bot"><div class="pkg-ml"><span class="pkg-rt">★ 4.9</span><span>· 6시간</span></div><span class="pkg-price"><span class="fr">부터 </span>₩249,000</span></div></div></div>
+  <div class="pkg" onclick="openDetail('pkg','K-드라마 맛집 투어','₩189,000','🍜🍶🌃','시장 투어 → 쿠킹 클래스 → 촬영지 → 야식 투어','★ 4.8 · 7시간 · 서울 일대','원데이 패키지','광장시장에서 현지인처럼 시장 투어를 시작하고, 한식 쿠킹 클래스에서 직접 요리를 배운 후, 인기 K-드라마 촬영지를 방문합니다. 저녁에는 홍대에서 현지인만 아는 야식 투어로 마무리!')"><div class="pkg-img pi2">🍜🍶🌃<span class="pkg-tag">ONE DAY</span><button class="pkg-save" onclick="event.stopPropagation();toggleSave(this)">♡</button></div><div class="pkg-info"><div class="pkg-label">원데이 패키지</div><div class="pkg-name">K-드라마 맛집 투어</div><div class="pkg-items">시장 투어 → 쿠킹 클래스 → 촬영지 → 야식 투어</div><div class="pkg-bot"><div class="pkg-ml"><span class="pkg-rt">★ 4.8</span><span>· 7시간</span></div><span class="pkg-price"><span class="fr">부터 </span>₩189,000</span></div></div></div>
+  <div class="pkg" onclick="openDetail('pkg','K-Pop 스타 체험','₩279,000','🎤🎶🕺','댄스 → 녹음실 → MV 촬영 → 아이돌 스타일링','★ 4.9 · 5시간 · 강남','원데이 패키지','1Million 댄스 스튜디오에서 안무를 배우고, 실제 아이돌이 사용하는 레코딩 스튜디오에서 나만의 곡을 녹음하세요. MV 촬영과 아이돌 스타일링까지 포함된 완벽한 K-Pop 스타 체험!')"><div class="pkg-img pi3">🎤🎶🕺<span class="pkg-tag">ONE DAY</span><button class="pkg-save" onclick="event.stopPropagation();toggleSave(this)">♡</button></div><div class="pkg-info"><div class="pkg-label">원데이 패키지</div><div class="pkg-name">K-Pop 스타 체험</div><div class="pkg-items">댄스 → 녹음실 → MV 촬영 → 아이돌 스타일링</div><div class="pkg-bot"><div class="pkg-ml"><span class="pkg-rt">★ 4.9</span><span>· 5시간</span></div><span class="pkg-price"><span class="fr">부터 </span>₩279,000</span></div></div></div>
+</div>
+
+<div class="divider"></div>
+
+<div class="px"><div class="sh rv"><div class="sh-t">📋 전체 체험</div><div class="sh-m" onclick="openListing()">전체보기 ›</div></div></div>
+<div class="kw-scroll rv" id="homeKwScroll">
+  <div class="kw-pill hot" onclick="filterHome('all')"><span>🔥</span>HOT</div>
+  <div class="kw-pill" onclick="filterHome('메이크업')">💄 스타 메이크업</div>
+  <div class="kw-pill" onclick="filterHome('댄스')">💃 아이돌 댄스 배우기</div>
+  <div class="kw-pill" onclick="filterHome('촬영')">📸 K-스타일 화보 촬영</div>
+  <div class="kw-pill" onclick="filterHome('드라마')">🎬 드라마 촬영지 투어</div>
+  <div class="kw-pill" onclick="filterHome('먹기')">🍜 현지인처럼 먹기</div>
+  <div class="kw-pill" onclick="filterHome('헤어')">✂️ K-스타 헤어 스타일링</div>
+  <div class="kw-pill" onclick="filterHome('녹음')">🎤 K-Pop 녹음 체험</div>
+  <div class="kw-pill" onclick="filterHome('찜질방')">🧖 찜질방 체험</div>
+</div>
+<div class="px"><div class="items rv">
+  <div class="item" onclick="openDetail('item','제니 스타일 메이크업','₩85,000','💄','뷰티','★ 4.9 · 강남 · 1.5시간','뷰티','강남 최고의 메이크업 아티스트가 제니의 시그니처 룩을 재현해 드립니다. 볼드 립, 완벽한 피부 표현, 그리고 트렌디한 아이 메이크업까지. 체험 후 사용 제품 리스트도 받으실 수 있어요.')"><div class="item-img ii1">💄</div><div class="item-info"><div class="item-cat">뷰티</div><div class="item-name">제니 스타일 메이크업</div><div class="item-loc">📍 강남 · 1.5시간</div><div class="item-bot"><span class="item-rating">★ 4.9</span><span class="item-price">₩85,000</span></div></div></div>
+  <div class="item" onclick="openDetail('item','퍼스널 컬러 진단','₩59,000','🎨','뷰티','★ 4.8 · 신사 · 1시간','뷰티','전문 컬러리스트가 퍼스널 컬러를 진단하고, 나에게 어울리는 메이크업 컬러와 패션 스타일을 추천해 드립니다. 진단서도 제공됩니다.')"><div class="item-img ii2">🎨</div><div class="item-info"><div class="item-cat">뷰티</div><div class="item-name">퍼스널 컬러 진단</div><div class="item-loc">📍 신사 · 1시간</div><div class="item-bot"><span class="item-rating">★ 4.8</span><span class="item-price">₩59,000</span></div></div></div>
+  <div class="item" onclick="openDetail('item','컨셉 화보 촬영','₩119,000','📸','촬영','★ 4.7 · 성수 · 2시간','촬영','성수 스튜디오에서 프로 포토그래퍼와 함께 K-스타일 컨셉 화보를 촬영합니다. 헤어&메이크업 후 다양한 컨셉으로 촬영하며, 보정본 30장이 제공됩니다.')"><div class="item-img ii3">📸</div><div class="item-info"><div class="item-cat">촬영</div><div class="item-name">컨셉 화보 촬영</div><div class="item-loc">📍 성수 · 2시간</div><div class="item-bot"><span class="item-rating">★ 4.7</span><span class="item-price">₩119,000</span></div></div></div>
+</div></div>
+<div class="divider"></div>
+
+<!-- Vlog Event Banner (horizontal) -->
+<div style="margin:8px 20px 12px;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#0f0f1a,#2d1b4e);padding:18px 16px;display:flex;align-items:center;gap:14px;cursor:pointer;position:relative" class="rv" onclick="openVlogEvent()">
+  <div style="position:relative;z-index:1;flex-shrink:0">
+    <div style="font-size:2rem">🎬</div>
+  </div>
+  <div style="flex:1;position:relative;z-index:1;min-width:0">
+    <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">
+      <span style="background:linear-gradient(135deg,var(--coral),#ff8a5c);padding:3px 10px;border-radius:100px;font-size:.6rem;font-weight:800;color:#fff">EVENT</span>
+      <span style="font-size:.62rem;color:rgba(255,255,255,.4)">오픈멤버 · 패키지 · 선착순</span>
+    </div>
+    <div style="font-size:.88rem;font-weight:700;color:#fff;line-height:1.3">K-체험을 <span style="background:linear-gradient(90deg,var(--yellow),#ff8a5c);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:900">무료 브이로그</span>로!</div>
+    <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:3px">프로 촬영팀이 감성 브이로그를 제작해 드려요</div>
+  </div>
+  <div style="flex-shrink:0;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:100px;padding:9px 16px;font-size:.75rem;font-weight:700;color:#fff;position:relative;z-index:1">자세히 →</div>
+</div>
+
+<div class="px" style="padding-top:0"><div class="sh rv"><div class="sh-t">🎬 K-Experience 브이로그</div><div class="sh-m" onclick="openVlogs()">전체보기 ›</div></div></div>
+<div class="shorts-scroll rv">
+  <div class="short-card"><div class="short-thumb st1"><div class="short-play">▶</div><span class="short-views">12.4K</span></div><div class="short-title">강남 K-뷰티 글로우업 💄</div></div>
+  <div class="short-card"><div class="short-thumb st2"><div class="short-play">▶</div><span class="short-views">8.7K</span></div><div class="short-title">1Million에서 K-Pop 배우기 🕺</div></div>
+  <div class="short-card"><div class="short-thumb st3"><div class="short-play">▶</div><span class="short-views">15.2K</span></div><div class="short-title">서울 야식 투어 🍜</div></div>
+  <div class="short-card"><div class="short-thumb st4"><div class="short-play">▶</div><span class="short-views">6.3K</span></div><div class="short-title">북촌 한복 체험 📸</div></div>
+</div>
+
+<div class="foot"><div class="foot-logo"><span class="tb-k">K</span>Experience</div><p>Experience Korea Like a Star</p><div class="foot-links"><a href="#">소개</a><a href="#">도움말</a><a href="#">이용약관</a><a href="#">개인정보</a></div><div class="foot-copy">© 2026 K-Experience</div></div>
+</div>
+
+<div class="bn"><a class="bn-i act" onclick="showHome()"><span class="bn-ic">🏠</span>홈</a><a class="bn-i" onclick="openChat()"><span class="bn-ic">🤖</span>AI 여행</a><a class="bn-i" onclick="openWorldcup()"><span class="bn-ic">🏆</span>K-Star</a><a class="bn-i" onclick="openSaved()"><span class="bn-ic">♡</span>저장</a><a class="bn-i" onclick="openMyPage()"><span class="bn-ic">👤</span>마이</a></div>
+
+<!-- VLOG PAGE -->
+<div class="chat-screen" id="vlogScreen">
+  <div class="chat-top">
+    <button class="chat-back" onclick="closeVlogs()">←</button>
+    <div class="chat-top-info">
+      <div class="chat-top-name">🎬 K-Experience 브이로그</div>
+      <div class="chat-top-sub">여행자들의 리얼 K-컬처 체험 영상</div>
+    </div>
+  </div>
+  <div style="flex:1;overflow-y:auto">
+    <div class="ls-tabs">
+      <div class="ls-tab act">전체</div>
+      <div class="ls-tab">뷰티</div>
+      <div class="ls-tab">K-Pop</div>
+      <div class="ls-tab">푸드</div>
+      <div class="ls-tab">촬영</div>
+      <div class="ls-tab">문화체험</div>
+    </div>
+    <div style="padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="vlog-card" style="cursor:pointer">
+        <div style="aspect-ratio:9/14;border-radius:14px;background:linear-gradient(180deg,#dbeafe,#8b5cf6);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center">
+          <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.4);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;font-size:1rem;color:#fff">▶</div>
+          <div style="position:absolute;bottom:8px;left:8px;right:8px">
+            <div style="font-size:.6rem;font-weight:600;color:#fff;background:rgba(0,0,0,.3);padding:2px 6px;border-radius:4px;display:inline-block;backdrop-filter:blur(4px)">👁 12.4K</div>
+          </div>
+          <div style="position:absolute;top:8px;left:8px;font-size:.55rem;font-weight:700;color:#fff;background:var(--coral);padding:3px 8px;border-radius:6px">🔥 인기</div>
+        </div>
+        <div style="padding:8px 2px 0">
+          <div style="font-size:.82rem;font-weight:700;color:var(--bk);line-height:1.3;margin-bottom:4px">강남에서 K-뷰티 글로우업 하는 날 💄</div>
+          <div style="font-size:.68rem;color:var(--lt)">Sarah M. · 뷰티</div>
+        </div>
+      </div>
+      <div class="vlog-card" style="cursor:pointer">
+        <div style="aspect-ratio:9/14;border-radius:14px;background:linear-gradient(180deg,#fce7f3,#f43f5e);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center">
+          <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.4);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;font-size:1rem;color:#fff">▶</div>
+          <div style="position:absolute;bottom:8px;left:8px"><div style="font-size:.6rem;font-weight:600;color:#fff;background:rgba(0,0,0,.3);padding:2px 6px;border-radius:4px;display:inline-block">👁 8.7K</div></div>
+        </div>
+        <div style="padding:8px 2px 0">
+          <div style="font-size:.82rem;font-weight:700;color:var(--bk);line-height:1.3;margin-bottom:4px">1Million에서 K-Pop 안무 배우기 🕺</div>
+          <div style="font-size:.68rem;color:var(--lt)">Jake T. · K-Pop</div>
+        </div>
+      </div>
+      <div class="vlog-card" style="cursor:pointer">
+        <div style="aspect-ratio:9/14;border-radius:14px;background:linear-gradient(180deg,#d1fae5,#2563eb);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center">
+          <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.4);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;font-size:1rem;color:#fff">▶</div>
+          <div style="position:absolute;bottom:8px;left:8px"><div style="font-size:.6rem;font-weight:600;color:#fff;background:rgba(0,0,0,.3);padding:2px 6px;border-radius:4px;display:inline-block">👁 15.2K</div></div>
+          <div style="position:absolute;top:8px;left:8px;font-size:.55rem;font-weight:700;color:#fff;background:var(--coral);padding:3px 8px;border-radius:6px">🔥 인기</div>
+        </div>
+        <div style="padding:8px 2px 0">
+          <div style="font-size:.82rem;font-weight:700;color:var(--bk);line-height:1.3;margin-bottom:4px">서울 야식 투어 먹방 브이로그 🍜</div>
+          <div style="font-size:.68rem;color:var(--lt)">Emily R. · 푸드</div>
+        </div>
+      </div>
+      <div class="vlog-card" style="cursor:pointer">
+        <div style="aspect-ratio:9/14;border-radius:14px;background:linear-gradient(180deg,#fef3c7,#f97316);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center">
+          <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.4);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;font-size:1rem;color:#fff">▶</div>
+          <div style="position:absolute;bottom:8px;left:8px"><div style="font-size:.6rem;font-weight:600;color:#fff;background:rgba(0,0,0,.3);padding:2px 6px;border-radius:4px;display:inline-block">👁 6.3K</div></div>
+        </div>
+        <div style="padding:8px 2px 0">
+          <div style="font-size:.82rem;font-weight:700;color:var(--bk);line-height:1.3;margin-bottom:4px">북촌 한복 체험 & 다도 📸</div>
+          <div style="font-size:.68rem;color:var(--lt)">Mike L. · 문화체험</div>
+        </div>
+      </div>
+      <div class="vlog-card" style="cursor:pointer">
+        <div style="aspect-ratio:9/14;border-radius:14px;background:linear-gradient(180deg,#ede9fe,#ec4899);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center">
+          <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.4);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;font-size:1rem;color:#fff">▶</div>
+          <div style="position:absolute;bottom:8px;left:8px"><div style="font-size:.6rem;font-weight:600;color:#fff;background:rgba(0,0,0,.3);padding:2px 6px;border-radius:4px;display:inline-block">👁 9.1K</div></div>
+        </div>
+        <div style="padding:8px 2px 0">
+          <div style="font-size:.82rem;font-weight:700;color:var(--bk);line-height:1.3;margin-bottom:4px">청담 헤어살롱에서 아이돌 변신 ✂️</div>
+          <div style="font-size:.68rem;color:var(--lt)">Anna K. · 뷰티</div>
+        </div>
+      </div>
+      <div class="vlog-card" style="cursor:pointer">
+        <div style="aspect-ratio:9/14;border-radius:14px;background:linear-gradient(180deg,#cffafe,#7c3aed);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center">
+          <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.4);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;font-size:1rem;color:#fff">▶</div>
+          <div style="position:absolute;bottom:8px;left:8px"><div style="font-size:.6rem;font-weight:600;color:#fff;background:rgba(0,0,0,.3);padding:2px 6px;border-radius:4px;display:inline-block">👁 4.8K</div></div>
+          <div style="position:absolute;top:8px;left:8px;font-size:.55rem;font-weight:700;color:#fff;background:var(--green);padding:3px 8px;border-radius:6px">NEW</div>
+        </div>
+        <div style="padding:8px 2px 0">
+          <div style="font-size:.82rem;font-weight:700;color:var(--bk);line-height:1.3;margin-bottom:4px">녹음실에서 K-Pop 곡 녹음하기 🎤</div>
+          <div style="font-size:.68rem;color:var(--lt)">Chris P. · K-Pop</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL PAGE -->
+<div class="chat-screen" id="detailScreen">
+  <div class="chat-top">
+    <button class="chat-back" onclick="closeDetail()">←</button>
+    <div class="chat-top-info">
+      <div class="chat-top-name" id="detailTopName">상세</div>
+      <div class="chat-top-sub" id="detailTopSub">K-Experience</div>
+    </div>
+    <div style="font-size:1.1rem;cursor:pointer" id="detailHeart" onclick="toggleDetailHeart()">🤍</div>
+  </div>
+  <div style="flex:1;overflow-y:auto" id="detailBody"></div>
+  <div style="padding:12px 16px;background:var(--wh);border-top:1px solid var(--bd);display:flex;align-items:center;gap:10px" id="detailBottom">
+    <div style="flex:1"><div style="font-size:.72rem;color:var(--lt)" id="detailPriceLabel">가격</div><div style="font-size:1.1rem;font-weight:800;color:var(--bk)" id="detailPriceVal"></div></div>
+    <button style="background:var(--blue);color:#fff;border:0;padding:14px 28px;border-radius:100px;font-family:inherit;font-size:.92rem;font-weight:700;cursor:pointer" onclick="alert('🎉 예약이 완료되었어요!')">예약하기</button>
+  </div>
+</div>
+
+<!-- VLOG EVENT PAGE -->
+<div class="chat-screen" id="vlogEventScreen">
+  <div class="chat-top">
+    <button class="chat-back" onclick="closeVlogEvent()">←</button>
+    <div class="chat-top-info">
+      <div class="chat-top-name">🎬 브이로그 서비스</div>
+      <div class="chat-top-sub">K-Experience 이벤트</div>
+    </div>
+  </div>
+  <div style="flex:1;overflow-y:auto">
+    <div style="background:linear-gradient(135deg,#0f0f1a,#1a1035,#2d1b4e);padding:32px 20px;text-align:center">
+      <div style="font-size:3rem;margin-bottom:12px">🎬</div>
+      <div style="display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,var(--coral),#ff8a5c);padding:5px 14px;border-radius:100px;font-size:.72rem;font-weight:800;color:#fff;margin-bottom:14px">🎉 EVENT</div>
+      <div style="font-size:1.3rem;font-weight:800;color:#fff;line-height:1.3;margin-bottom:8px">나의 K-Culture 하루,<br><span style="background:linear-gradient(90deg,var(--yellow),#ff8a5c);-webkit-background-clip:text;-webkit-text-fill-color:transparent">브이로그로 남기세요!</span></div>
+      <div style="font-size:.85rem;color:rgba(255,255,255,.6);line-height:1.6">프로 촬영팀이 당신의 K-컬처 체험을<br>감성 브이로그로 제작해 드립니다.</div>
+    </div>
+    <div style="padding:24px 20px">
+      <div style="font-size:1rem;font-weight:800;color:var(--bk);margin-bottom:16px">서비스 진행 과정</div>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:24px">
+        <div style="display:flex;align-items:center;gap:12px;background:var(--wh);border-radius:14px;padding:14px;border:1px solid rgba(0,0,0,.04)"><div style="width:40px;height:40px;border-radius:12px;background:#EEF2FF;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0">📅</div><div><div style="font-size:.88rem;font-weight:700;color:var(--bk)">1. 체험 예약</div><div style="font-size:.75rem;color:var(--lt)">원하는 K-체험을 예약하세요</div></div></div>
+        <div style="display:flex;align-items:center;gap:12px;background:var(--wh);border-radius:14px;padding:14px;border:1px solid rgba(0,0,0,.04)"><div style="width:40px;height:40px;border-radius:12px;background:#FEF2F2;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0">✨</div><div><div style="font-size:.88rem;font-weight:700;color:var(--bk)">2. 체험 진행</div><div style="font-size:.75rem;color:var(--lt)">프로 촬영팀이 함께 동행합니다</div></div></div>
+        <div style="display:flex;align-items:center;gap:12px;background:var(--wh);border-radius:14px;padding:14px;border:1px solid rgba(0,0,0,.04)"><div style="width:40px;height:40px;border-radius:12px;background:#F0FDF4;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0">🎬</div><div><div style="font-size:.88rem;font-weight:700;color:var(--bk)">3. 편집 & 제작</div><div style="font-size:.75rem;color:var(--lt)">감성 브이로그로 편집해 드려요</div></div></div>
+        <div style="display:flex;align-items:center;gap:12px;background:var(--wh);border-radius:14px;padding:14px;border:1px solid rgba(0,0,0,.04)"><div style="width:40px;height:40px;border-radius:12px;background:#FEFCE8;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0">📱</div><div><div style="font-size:.88rem;font-weight:700;color:var(--bk)">4. SNS 공유</div><div style="font-size:.75rem;color:var(--lt)">완성된 영상을 바로 공유하세요</div></div></div>
+      </div>
+      <div style="font-size:1rem;font-weight:800;color:var(--bk);margin-bottom:12px">🎁 제공 대상</div>
+      <div style="background:var(--wh);border-radius:14px;padding:16px;border:1px solid rgba(0,0,0,.04);margin-bottom:24px">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;align-items:center;gap:8px"><span style="color:var(--green);font-weight:800">✓</span><span style="font-size:.88rem;font-weight:600;color:var(--bk)">오픈 멤버(회원가입) 고객</span></div>
+          <div style="display:flex;align-items:center;gap:8px"><span style="color:var(--green);font-weight:800">✓</span><span style="font-size:.88rem;font-weight:600;color:var(--bk)">패키지 예약 고객</span></div>
+          <div style="display:flex;align-items:center;gap:8px"><span style="color:var(--green);font-weight:800">✓</span><span style="font-size:.88rem;font-weight:600;color:var(--bk)">선착순 고객</span></div>
+          <div style="display:flex;align-items:center;gap:8px"><span style="color:var(--green);font-weight:800">✓</span><span style="font-size:.88rem;font-weight:600;color:var(--bk)">특정 금액 이상 선결제 고객</span></div>
+        </div>
+      </div>
+      <button style="width:100%;background:var(--grad);color:#fff;border:0;padding:16px;border-radius:100px;font-family:inherit;font-size:1rem;font-weight:700;cursor:pointer" onclick="closeVlogEvent()">체험 예약하고 브이로그 받기 →</button>
+    </div>
+  </div>
+</div>
+
+<!-- LISTING PAGE -->
+<div class="chat-screen" id="listingScreen">
+  <div class="chat-top">
+    <button class="chat-back" onclick="closeListing()">←</button>
+    <div class="chat-top-info">
+      <div class="chat-top-name" id="listingTitle">전체 체험</div>
+      <div class="chat-top-sub" id="listingSub">K-Experience</div>
+    </div>
+    <div style="font-size:1.1rem;cursor:pointer">🔍</div>
+  </div>
+  <div style="flex:1;overflow-y:auto">
+    <div class="ls-tabs" id="lsTabs">
+      <div class="ls-tab act" data-tab="전체">전체</div>
+      <div class="ls-tab" data-tab="인기 패키지">🔥 인기 패키지</div>
+      <div class="ls-tab" data-tab="NEW">NEW<span class="ls-new"></span></div>
+      <div class="ls-tab" data-tab="뷰티">뷰티 & 메이크업</div>
+      <div class="ls-tab" data-tab="촬영">촬영 & 컨텐츠</div>
+      <div class="ls-tab" data-tab="K-Pop">K-Pop</div>
+      <div class="ls-tab" data-tab="푸드">푸드 & 투어</div>
+      <div class="ls-tab" data-tab="웰니스">웰니스</div>
+    </div>
+    <div class="ls-filters">
+      <div class="ls-filter">🗺️ 지도</div>
+      <div class="ls-filter">지역 ▾</div>
+      <div class="ls-filter">날짜 ▾</div>
+      <div class="ls-filter">영어 가능</div>
+      <div class="ls-filter">즉시 예약</div>
+    </div>
+    <div class="ls-count">
+      <div class="ls-count-num">전체 24개</div>
+      <div class="ls-count-sort">☰ 인기순</div>
+    </div>
+    <div class="ls-list" id="lsList">
+      <div class="ls-card" data-cat="뷰티" data-pop="1" onclick="openDetail('item','제니 스타일 메이크업 체험','₩85,000','💄','뷰티','★ 4.9 · 강남 · 1.5시간','뷰티','강남 최고의 메이크업 아티스트가 제니의 시그니처 룩을 재현해 드립니다.')"><div class="ls-card-img ii1"><span class="ls-card-badge" style="background:var(--coral)">Trending</span>💄<span class="ls-card-heart" onclick="event.stopPropagation();this.textContent=this.textContent==='🤍'?'❤️':'🤍'">🤍</span></div><div class="ls-card-info"><div class="ls-card-loc">서울 강남</div><div class="ls-card-name">제니 스타일 메이크업 체험</div><div class="ls-card-price">₩85,000 <span class="ls-old">₩120,000</span></div><div class="ls-card-rating">★ 4.9 (1,230) <span>· 892K+</span></div><div class="ls-card-tags"><span class="ls-card-tag blue">즉시예약</span><span class="ls-card-tag">영어가능</span></div></div></div>
+      <div class="ls-card" data-cat="뷰티" data-pop="1" onclick="openDetail('item','퍼스널 컬러 진단','₩59,000','🎨','뷰티','★ 4.8 · 신사 · 1시간','뷰티','전문 컬러리스트가 퍼스널 컬러를 진단하고 맞춤 스타일을 추천합니다.')"><div class="ls-card-img ii2"><span class="ls-card-badge" style="background:var(--coral)">Trending</span>🎨<span class="ls-card-heart" onclick="event.stopPropagation();this.textContent=this.textContent==='🤍'?'❤️':'🤍'">🤍</span></div><div class="ls-card-info"><div class="ls-card-loc">서울 신사</div><div class="ls-card-name">퍼스널 컬러 진단 + 스타일링 컨설팅</div><div class="ls-card-price">₩59,000 <span class="ls-old">₩89,000</span></div><div class="ls-card-rating">★ 4.8 (876) <span>· 534K+</span></div><div class="ls-card-tags"><span class="ls-card-tag blue">즉시예약</span><span class="ls-card-tag">영어가능</span></div></div></div>
+      <div class="ls-card" data-cat="촬영" onclick="openDetail('item','K-스타일 컨셉 화보 촬영','₩119,000','📸','촬영','★ 4.7 · 성수 · 2시간','촬영','성수 스튜디오에서 프로 포토그래퍼와 K-스타일 컨셉 화보를 촬영합니다.')"><div class="ls-card-img ii3">📸<span class="ls-card-heart" onclick="event.stopPropagation();this.textContent=this.textContent==='🤍'?'❤️':'🤍'">🤍</span></div><div class="ls-card-info"><div class="ls-card-loc">서울 성수</div><div class="ls-card-name">K-스타일 컨셉 화보 촬영</div><div class="ls-card-price">₩119,000</div><div class="ls-card-rating">★ 4.7 (645) <span>· 321K+</span></div><div class="ls-card-tags"><span class="ls-card-tag">영어가능</span></div></div></div>
+      <div class="ls-card" data-cat="뷰티" data-pop="1" onclick="openDetail('item','K-스타 헤어 스타일링','₩72,000','💇','헤어','★ 4.8 · 청담 · 2시간','뷰티','청담 셀럽 살롱에서 K-스타 헤어 스타일링을 받으세요.')"><div class="ls-card-img ii4"><span class="ls-card-badge" style="background:var(--blue)">BEST</span>💇<span class="ls-card-heart" onclick="event.stopPropagation();this.textContent=this.textContent==='🤍'?'❤️':'🤍'">🤍</span></div><div class="ls-card-info"><div class="ls-card-loc">서울 청담</div><div class="ls-card-name">K-스타 헤어 스타일링</div><div class="ls-card-price">₩72,000 <span class="ls-old">₩95,000</span></div><div class="ls-card-rating">★ 4.8 (932) <span>· 678K+</span></div><div class="ls-card-tags"><span class="ls-card-tag blue">즉시예약</span><span class="ls-card-tag">영어가능</span></div></div></div>
+      <div class="ls-card" data-cat="K-Pop" data-pop="1" onclick="openDetail('item','1Million 댄스 스튜디오 클래스','₩85,000','💃','K-Pop','★ 4.9 · 강남 · 2시간','K-Pop','1Million에서 최신 K-Pop 안무를 배우세요.')"><div class="ls-card-img ii5">💃<span class="ls-card-heart" onclick="event.stopPropagation();this.textContent=this.textContent==='🤍'?'❤️':'🤍'">🤍</span></div><div class="ls-card-info"><div class="ls-card-loc">서울 강남</div><div class="ls-card-name">1Million 댄스 스튜디오 클래스</div><div class="ls-card-price">₩85,000</div><div class="ls-card-rating">★ 4.9 (1,580) <span>· 1.2M+</span></div><div class="ls-card-tags"><span class="ls-card-tag blue">즉시예약</span><span class="ls-card-tag">영어가능</span></div></div></div>
+      <div class="ls-card" data-cat="K-Pop" data-new="1" onclick="openDetail('item','K-Pop 레코딩 스튜디오 체험','₩125,000','🎤','K-Pop','★ 4.8 · 여의도 · 2시간','K-Pop','실제 아이돌 녹음실에서 나만의 K-Pop 곡을 녹음하세요.')"><div class="ls-card-img ii6"><span class="ls-card-badge" style="background:var(--green)">NEW</span>🎤<span class="ls-card-heart" onclick="event.stopPropagation();this.textContent=this.textContent==='🤍'?'❤️':'🤍'">🤍</span></div><div class="ls-card-info"><div class="ls-card-loc">서울 여의도</div><div class="ls-card-name">K-Pop 레코딩 스튜디오 체험</div><div class="ls-card-price">₩125,000</div><div class="ls-card-rating">★ 4.8 (412) <span>· 198K+</span></div><div class="ls-card-tags"><span class="ls-card-tag">영어가능</span></div></div></div>
+      <div class="ls-card" data-cat="푸드" onclick="openDetail('item','홍대 야식 투어 + 소주 체험','₩55,000','🍜','푸드','★ 4.6 · 홍대 · 3시간','푸드','현지인만 아는 야식 맛집과 함께하는 소주 체험.')"><div class="ls-card-img" style="background:linear-gradient(135deg,#fef3c7,#d1fae5)">🍜<span class="ls-card-heart" onclick="event.stopPropagation();this.textContent=this.textContent==='🤍'?'❤️':'🤍'">🤍</span></div><div class="ls-card-info"><div class="ls-card-loc">서울 홍대</div><div class="ls-card-name">홍대 야식 투어 + 소주 체험</div><div class="ls-card-price">₩55,000</div><div class="ls-card-rating">★ 4.6 (723) <span>· 456K+</span></div><div class="ls-card-tags"><span class="ls-card-tag blue">즉시예약</span><span class="ls-card-tag">영어가능</span></div></div></div>
+      <div class="ls-card" data-cat="웰니스" onclick="openDetail('item','찜질방 스파 데이 가이드','₩45,000','🧖','웰니스','★ 4.5 · 이태원 · 4시간','웰니스','한국식 찜질방 스파 풀 가이드 체험.')"><div class="ls-card-img" style="background:linear-gradient(135deg,#d1fae5,#cffafe)">🧖<span class="ls-card-heart" onclick="event.stopPropagation();this.textContent=this.textContent==='🤍'?'❤️':'🤍'">🤍</span></div><div class="ls-card-info"><div class="ls-card-loc">서울 이태원</div><div class="ls-card-name">찜질방 스파 데이 가이드</div><div class="ls-card-price">₩45,000</div><div class="ls-card-rating">★ 4.5 (389) <span>· 212K+</span></div><div class="ls-card-tags"><span class="ls-card-tag">영어가능</span></div></div></div>
+      <div class="ls-card" data-cat="푸드" data-new="1" onclick="openDetail('item','K-드라마 촬영지 투어','₩68,000','🎬','푸드','★ 4.7 · 서울 일대 · 5시간','푸드','인기 K-드라마 촬영지를 방문합니다.')"><div class="ls-card-img" style="background:linear-gradient(135deg,#ede9fe,#dbeafe)">🎬<span class="ls-card-heart" onclick="event.stopPropagation();this.textContent=this.textContent==='🤍'?'❤️':'🤍'">🤍</span></div><div class="ls-card-info"><div class="ls-card-loc">서울 일대</div><div class="ls-card-name">K-드라마 촬영지 투어</div><div class="ls-card-price">₩68,000</div><div class="ls-card-rating">★ 4.7 (567) <span>· 345K+</span></div><div class="ls-card-tags"><span class="ls-card-tag blue">즉시예약</span><span class="ls-card-tag">영어가능</span></div></div></div>
+      <div class="ls-card" data-cat="촬영" data-pop="1" onclick="openDetail('item','한복 체험 + 전통 다도','₩98,000','👗','문화','★ 4.9 · 북촌 · 3시간','촬영','북촌에서 한복을 입고 전통 다도를 체험합니다.')"><div class="ls-card-img" style="background:linear-gradient(135deg,#fecdd3,#ede9fe)">👗<span class="ls-card-heart" onclick="event.stopPropagation();this.textContent=this.textContent==='🤍'?'❤️':'🤍'">🤍</span></div><div class="ls-card-info"><div class="ls-card-loc">서울 북촌</div><div class="ls-card-name">한복 체험 + 전통 다도</div><div class="ls-card-price">₩98,000 <span class="ls-old">₩130,000</span></div><div class="ls-card-rating">★ 4.9 (1,102) <span>· 789K+</span></div><div class="ls-card-tags"><span class="ls-card-tag blue">즉시예약</span><span class="ls-card-tag">영어가능</span></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SAVED PAGE -->
+<div class="chat-screen" id="savedScreen">
+  <div class="chat-top">
+    <button class="chat-back" onclick="closeSaved()">←</button>
+    <div class="chat-top-info">
+      <div class="chat-top-name">♡ 저장한 체험</div>
+      <div class="chat-top-sub">하트를 누른 체험이 여기에 저장돼요</div>
+    </div>
+  </div>
+  <div style="flex:1;overflow-y:auto;padding:16px" id="savedList">
+    <div id="savedEmpty" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:12px;color:var(--lt)">
+      <div style="font-size:3rem">♡</div>
+      <div style="font-size:.95rem;font-weight:700;color:var(--sub)">아직 저장한 체험이 없어요</div>
+      <div style="font-size:.82rem;text-align:center;line-height:1.5">마음에 드는 체험의 ♡를 눌러<br>여기에 저장해 보세요!</div>
+    </div>
+    <div id="savedItems" style="display:none;flex-direction:column;gap:12px"></div>
+  </div>
+</div>
+
+<!-- MY PAGE -->
+<div class="chat-screen" id="myScreen">
+  <div class="chat-top">
+    <button class="chat-back" onclick="closeMyPage()">←</button>
+    <div class="chat-top-info">
+      <div class="chat-top-name">👤 마이페이지</div>
+      <div class="chat-top-sub">예약 내역 및 계정 관리</div>
+    </div>
+  </div>
+  <div style="flex:1;overflow-y:auto;padding:16px">
+    <!-- Profile -->
+    <div style="display:flex;align-items:center;gap:14px;background:var(--wh);border-radius:16px;padding:18px;border:1px solid rgba(0,0,0,.04);margin-bottom:16px">
+      <div style="width:52px;height:52px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:#fff">👤</div>
+      <div>
+        <div style="font-size:1rem;font-weight:700;color:var(--bk)">게스트</div>
+        <div style="font-size:.78rem;color:var(--lt)">로그인하고 더 많은 혜택을 받으세요</div>
+      </div>
+    </div>
+    <!-- My Bookings -->
+    <div style="font-size:1rem;font-weight:800;color:var(--bk);margin-bottom:12px;letter-spacing:-.3px">🎫 나의 예약 내역</div>
+    <div id="myBookings">
+      <div id="bookingEmpty" style="background:var(--wh);border-radius:16px;padding:24px;border:1px solid rgba(0,0,0,.04);text-align:center">
+        <div style="font-size:2rem;margin-bottom:8px">🎫</div>
+        <div style="font-size:.88rem;font-weight:700;color:var(--sub);margin-bottom:4px">아직 예약 내역이 없어요</div>
+        <div style="font-size:.78rem;color:var(--lt);line-height:1.5">체험을 예약하면 여기에 표시됩니다</div>
+      </div>
+      <div id="bookingItems" style="display:none;flex-direction:column;gap:10px"></div>
+    </div>
+    <!-- Menu -->
+    <div style="margin-top:20px;font-size:1rem;font-weight:800;color:var(--bk);margin-bottom:12px;letter-spacing:-.3px">⚙️ 설정</div>
+    <div style="background:var(--wh);border-radius:16px;border:1px solid rgba(0,0,0,.04);overflow:hidden">
+      <div style="padding:14px 16px;font-size:.88rem;font-weight:600;color:var(--tx);border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center">알림 설정<span style="color:var(--lt)">›</span></div>
+      <div style="padding:14px 16px;font-size:.88rem;font-weight:600;color:var(--tx);border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center">언어 설정<span style="color:var(--lt)">›</span></div>
+      <div style="padding:14px 16px;font-size:.88rem;font-weight:600;color:var(--tx);border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center">고객센터<span style="color:var(--lt)">›</span></div>
+      <div style="padding:14px 16px;font-size:.88rem;font-weight:600;color:var(--lt)">로그아웃</div>
+    </div>
+  </div>
+</div>
+
+<div class="chat-screen" id="chatScreen">
+  <div class="chat-top">
+    <button class="chat-back" onclick="closeChat()">←</button>
+    <div class="chat-top-info">
+      <div class="chat-top-name"><span class="online"></span>AI K-Culture 데이 플래너</div>
+      <div class="chat-top-sub">나만의 여행 설계 AI</div>
+    </div>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chat-input-bar">
+    <input class="chat-input" id="chatInput" type="text" placeholder="하고 싶은 K-체험을 입력하세요..." onkeydown="if(event.key==='Enter')sendChatMsg()">
+    <button class="chat-send-btn" onclick="sendChatMsg()">→</button>
+  </div>
+</div>
+
+<script>
+const tb=document.getElementById('tb');
+window.addEventListener('scroll',()=>tb.classList.toggle('sc',window.scrollY>30));
+const obs=new IntersectionObserver(e=>e.forEach((en,i)=>{if(en.isIntersecting){setTimeout(()=>en.target.classList.add('vis'),i*50);obs.unobserve(en.target)}}),{threshold:.08,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+document.querySelectorAll('.bn-i').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();document.querySelectorAll('.bn-i').forEach(x=>x.classList.remove('act'));b.classList.add('act')}));
+function toggleSave(el){
+  const card=el.closest('.pkg');
+  const name=card?card.querySelector('.pkg-name').textContent:'';
+  const price=card?card.querySelector('.pkg-price').textContent:'';
+  const label=card?card.querySelector('.pkg-label').textContent:'';
+  if(el.textContent==='♡'){
+    el.textContent='♥';el.style.color='#FF5154';
+    if(name)savedData.push({name,price,label});
+  }else{
+    el.textContent='♡';el.style.color='';
+    savedData=savedData.filter(s=>s.name!==name);
+  }
+}
+
+let savedData=[];
+
+function sendChatMsg(){
+  const input=document.getElementById('chatInput');
+  const msg=input.value.trim();
+  if(!msg)return;
+  input.value='';
+  addUser(msg);
+  typeThenDo(`"<strong>${msg}</strong>" — 좋은 선택이에요! 😊 맞춤 일정을 만들어 볼게요. 먼저 몇 가지만 알려주세요!`,()=>{
+    if(chatStep===0){chatStep=1;
+      typeThenDo("누구와 함께 여행하시나요?",()=>{
+        addOptions(['🧑 혼자','👫 친구와','❤️ 연인과','👨‍👩‍👧 가족과'],o=>{chatStep=2;typeThenDo(`${o} 여행이시군요! 😊 K-컬처에서 가장 관심있는 분야를 모두 골라주세요:`,()=>{
+          addMultiOptions(['💄 K-뷰티','🎤 K-Pop','📺 K-드라마','🍜 맛집 & 음식','📸 사진 & 콘텐츠','🛍️ 쇼핑'],sel=>{chatStep=3;typeThenDo("좋은 취향이에요! 마지막 질문 — 이번 K-Day의 목표는 뭔가요?",()=>{
+            addOptions(['⭐ K-스타처럼 체험하기','🎬 멋진 콘텐츠 만들기','🎎 깊은 문화 체험'],g=>{
+              userGoal=g;
+              if(g.includes('스타')){chatStep=4;typeThenDo("<strong>스타 체험</strong>을 원하시는군요! 🏆 어떤 스타 스타일이 맞는지 빠르게 알아볼까요?",()=>{startWorldcup()})
+              }else{starResult='JENNIE';showMapResult()}
+            });
+          })});
+        })});
+      });
+    }
+  },800);
+}
+
+// Banner Carousel (3 slides)
+const bTrack=document.getElementById('bannerTrack');
+const bDots=document.querySelectorAll('.banner-dot');
+const bTotal=2;
+let bSlide=0,bStartX=0,bDiffX=0;
+const bUnit=100/bTotal;
+bTrack.addEventListener('touchstart',e=>{bStartX=e.touches[0].clientX;bDiffX=0});
+bTrack.addEventListener('touchmove',e=>{bDiffX=e.touches[0].clientX-bStartX;const offset=-bSlide*bUnit+bDiffX/document.getElementById('bannerCarousel').offsetWidth*bUnit;bTrack.style.transition='none';bTrack.style.transform=`translateX(${offset}%)`});
+bTrack.addEventListener('touchend',()=>{bTrack.style.transition='transform .4s cubic-bezier(.25,.8,.25,1)';if(bDiffX<-40&&bSlide<bTotal-1)bSlide++;else if(bDiffX>40&&bSlide>0)bSlide--;bTrack.style.transform=`translateX(-${bSlide*bUnit}%)`;bDots.forEach((d,i)=>{d.classList.toggle('act',i===bSlide)})});
+let bAuto=setInterval(()=>{bSlide=(bSlide+1)%bTotal;bTrack.style.transition='transform .4s cubic-bezier(.25,.8,.25,1)';bTrack.style.transform=`translateX(-${bSlide*bUnit}%)`;bDots.forEach((d,i)=>d.classList.toggle('act',i===bSlide))},5000);
+document.getElementById('bannerCarousel').addEventListener('touchstart',()=>clearInterval(bAuto));
+
+// Worldcup standalone page
+function openWorldcup(){
+  closeAllScreens();
+  setTimeout(()=>{
+    document.getElementById('chatScreen').classList.add('open');
+    document.querySelector('#chatScreen .chat-top-name').innerHTML='<span class="online"></span>K-Star 이상형 월드컵';
+    document.querySelector('#chatScreen .chat-top-sub').textContent='나의 K-스타 스타일 찾기';
+    chatBody.innerHTML='';chatStep=0;wcRound=0;wcWinners=[];
+    setTimeout(()=>{
+      typeThenDo("🏆 <strong>K-Star 이상형 월드컵</strong>에 오신 걸 환영해요! 나와 가장 잘 맞는 K-스타 스타일을 찾아볼까요?",()=>{startWorldcup()});
+    },400);
+  },50);
+}
+
+const chatBody=document.getElementById('chatBody');
+let chatStep=0,userGoal='',starResult='',wcRound=0,wcWinners=[];
+
+const wcPairs=[
+  [{e:'💎',n:'JENNIE',s:'볼드 & 시크'},{e:'🌸',n:'IU',s:'우아함 & 내추럴'}],
+  [{e:'🔥',n:'LISA',s:'파워풀 & 에지'},{e:'💜',n:'V (BTS)',s:'아티스틱 & 무드'}],
+];
+
+const starDays={
+  JENNIE:{e:'💎',d:'볼드하고 시크한 하루',pins:[
+    {x:72,y:28,bg:'#FF6B9D',icon:'💇',l:'헤어'},{x:55,y:50,bg:'#8B5CF6',icon:'💄',l:'메이크업'},{x:30,y:38,bg:'#2B5CFF',icon:'📸',l:'촬영'},{x:42,y:70,bg:'#FFD240',icon:'☕',l:'카페'},{x:68,y:75,bg:'#FF5154',icon:'🍽️',l:'디너'}
+  ],items:[
+    {t:'10:00',n:'💇 셀럽 헤어 스타일링',d:'제니가 다니는 청담 살롱에서 스타일링',tag:'제니 단골'},
+    {t:'12:00',n:'💄 제니 스타일 메이크업',d:'강남 스튜디오에서 볼드 립 & 완벽 피부 표현',tag:'제니 룩'},
+    {t:'14:00',n:'📸 컨셉 화보 촬영',d:'성수에서 시크한 에디토리얼 촬영',tag:''},
+    {t:'16:30',n:'☕ 트렌디 카페 투어',d:'제니가 방문한 핫플 카페 탐방',tag:'제니 픽'},
+    {t:'18:30',n:'🍽️ 프리미엄 K-BBQ 디너',d:'강남 셀럽 단골 레스토랑',tag:''}
+  ]},
+  IU:{e:'🌸',d:'우아하고 자연스러운 하루',pins:[
+    {x:35,y:30,bg:'#00D68F',icon:'🌿',l:'스킨'},{x:60,y:25,bg:'#8B5CF6',icon:'💄',l:'메이크업'},{x:45,y:55,bg:'#2B5CFF',icon:'📸',l:'촬영'},{x:25,y:65,bg:'#FFD240',icon:'🍵',l:'차'},{x:70,y:70,bg:'#FF6B9D',icon:'🍜',l:'디너'}
+  ],items:[
+    {t:'10:00',n:'🌿 K-스킨케어 리추얼',d:'프리미엄 피부과에서 맞춤 관리',tag:'아이유 루틴'},
+    {t:'12:00',n:'💄 내추럴 글로우 메이크업',d:'아이유 시그니처 촉촉 피부 표현',tag:'아이유 룩'},
+    {t:'14:00',n:'📸 한복 화보 촬영',d:'북촌에서 우아한 전통 촬영',tag:''},
+    {t:'16:30',n:'🍵 전통 다도 체험',d:'숨겨진 한옥 카페에서 차 한 잔',tag:'아이유 픽'},
+    {t:'18:30',n:'🍜 한식 집밥 체험',d:'현지인과 함께하는 정통 가정식',tag:''}
+  ]},
+  LISA:{e:'🔥',d:'에너지 넘치는 파워풀한 하루',pins:[
+    {x:40,y:25,bg:'#FF5154',icon:'💃',l:'댄스'},{x:65,y:35,bg:'#8B5CF6',icon:'💄',l:'메이크업'},{x:30,y:50,bg:'#2B5CFF',icon:'🎤',l:'녹음'},{x:55,y:65,bg:'#FFD240',icon:'🛍️',l:'쇼핑'},{x:72,y:72,bg:'#FF6B9D',icon:'🌃',l:'나이트'}
+  ],items:[
+    {t:'10:00',n:'💃 K-Pop 댄스 클래스',d:'1Million 스튜디오에서 안무 배우기',tag:'리사 스튜디오'},
+    {t:'12:00',n:'💄 볼드 글램 메이크업',d:'홍대 메이크업바에서 강렬한 캣아이',tag:'리사 바이브'},
+    {t:'14:00',n:'🎤 레코딩 스튜디오 체험',d:'프로듀서와 함께 K-Pop 곡 녹음',tag:''},
+    {t:'16:30',n:'🛍️ 홍대 쇼핑',d:'가장 핫한 스트릿 패션 매장 탐방',tag:'리사 에리어'},
+    {t:'18:30',n:'🌃 루프탑 나이트 아웃',d:'시티뷰와 칵테일로 마무리',tag:''}
+  ]},
+  'V (BTS)':{e:'💜',d:'감성적이고 예술적인 하루',pins:[
+    {x:30,y:30,bg:'#8B5CF6',icon:'🎨',l:'아트'},{x:60,y:25,bg:'#2B5CFF',icon:'📸',l:'필름'},{x:45,y:55,bg:'#FFD240',icon:'🍵',l:'카페'},{x:25,y:70,bg:'#00D68F',icon:'🎵',l:'바이닐'},{x:70,y:68,bg:'#FF6B9D',icon:'🍷',l:'와인'}
+  ],items:[
+    {t:'10:00',n:'🎨 아트 갤러리 투어',d:'서울 핫한 컨템포러리 갤러리 탐방',tag:'뷔 바이브'},
+    {t:'12:00',n:'📸 필름 카메라 산책',d:'빈티지 필름으로 서울 담기',tag:'뷔 감성'},
+    {t:'14:00',n:'🍵 숨은 한옥 카페',d:'익선동 비밀 카페 발견',tag:'뷔 픽'},
+    {t:'16:30',n:'🎵 바이닐 & 음반 가게',d:'해방촌 희귀 레코드 탐방',tag:''},
+    {t:'18:30',n:'🍷 와인바 이브닝',d:'큐레이션 와인바에서 특별한 저녁',tag:''}
+  ]}
+};
+
+function openChat(){
+  closeAllScreens();
+  setTimeout(()=>{
+    document.getElementById('chatScreen').classList.add('open');
+    document.querySelector('#chatScreen .chat-top-name').innerHTML='<span class="online"></span>AI K-Culture 데이 플래너';
+    document.querySelector('#chatScreen .chat-top-sub').textContent='나만의 여행 설계 AI';
+    chatBody.innerHTML='';chatStep=0;wcRound=0;wcWinners=[];
+    setTimeout(()=>runStep(),400);
+  },50);
+}
+function closeChat(){document.getElementById('chatScreen').classList.remove('open')}
+function addAI(html){const d=document.createElement('div');d.className='cb-ai';d.innerHTML=`<div class="cb-ai-av">✨</div><div class="cb-ai-bubble"><p>${html}</p></div>`;chatBody.appendChild(d);scrollChat()}
+function addUser(text){const d=document.createElement('div');d.className='cb-user';d.innerHTML=`<div class="cb-user-bubble">${text}</div>`;chatBody.appendChild(d);scrollChat()}
+function addTyping(){const d=document.createElement('div');d.className='cb-typing';d.id='typing';d.innerHTML=`<div class="cb-ai-av">✨</div><div class="cb-typing-dots"><span class="cb-typing-dot"></span><span class="cb-typing-dot"></span><span class="cb-typing-dot"></span></div>`;chatBody.appendChild(d);scrollChat()}
+function removeTyping(){const t=document.getElementById('typing');if(t)t.remove()}
+function scrollChat(){setTimeout(()=>chatBody.scrollTop=chatBody.scrollHeight,50)}
+function addOptions(opts,cb){const d=document.createElement('div');d.className='cb-options';opts.forEach(o=>{const b=document.createElement('button');b.className='cb-opt';b.textContent=o;b.onclick=()=>{d.remove();addUser(o);cb(o)};d.appendChild(b)});chatBody.appendChild(d);scrollChat()}
+function addMultiOptions(opts,cb){const w=document.createElement('div');w.className='cb-multi-wrap';const od=document.createElement('div');od.className='cb-multi-opts';opts.forEach(o=>{const b=document.createElement('button');b.className='cb-multi-opt';b.textContent=o;b.onclick=()=>b.classList.toggle('sel');od.appendChild(b)});w.appendChild(od);const sb=document.createElement('button');sb.className='cb-multi-submit';sb.textContent='다음 →';sb.onclick=()=>{const sel=[...od.querySelectorAll('.sel')].map(b=>b.textContent);if(!sel.length)return;w.remove();addUser(sel.join(', '));cb(sel)};w.appendChild(sb);chatBody.appendChild(w);scrollChat()}
+function typeThenDo(html,cb,delay=800){addTyping();setTimeout(()=>{removeTyping();addAI(html);if(cb)setTimeout(cb,300)},delay)}
+
+function runStep(){
+  if(chatStep===0){
+    typeThenDo("안녕하세요! 👋 <strong>AI K-Culture 데이 플래너</strong>입니다. 서울에서의 완벽한 하루를 설계해 드릴게요!",()=>{
+      chatStep=1;
+      typeThenDo("먼저 — 누구와 함께 여행하시나요?",()=>{
+        addOptions(['🧑 혼자','👫 친구와','❤️ 연인과','👨‍👩‍👧 가족과'],o=>{chatStep=2;typeThenDo(`${o} 여행이시군요! 😊 K-컬처에서 가장 관심있는 분야를 모두 골라주세요:`,()=>{
+          addMultiOptions(['💄 K-뷰티','🎤 K-Pop','📺 K-드라마','🍜 맛집 & 음식','📸 사진 & 콘텐츠','🛍️ 쇼핑'],sel=>{chatStep=3;typeThenDo("좋은 취향이에요! 마지막 질문 — 이번 K-Day의 목표는 뭔가요?",()=>{
+            addOptions(['⭐ K-스타처럼 체험하기','🎬 멋진 콘텐츠 만들기','🎎 깊은 문화 체험'],g=>{
+              userGoal=g;
+              if(g.includes('스타')){
+                chatStep=4;
+                typeThenDo("<strong>스타 체험</strong>을 원하시는군요! 🏆 어떤 스타 스타일이 맞는지 빠르게 알아볼까요?",()=>{startWorldcup()});
+              }else{starResult='JENNIE';showMapResult()}
+            });
+          })});
+        })});
+      });
+    });
+  }
+}
+
+function startWorldcup(){wcRound=0;wcWinners=[];nextWCRound()}
+function nextWCRound(){
+  if(wcRound>=2){
+    const pair=[{e:starDays[wcWinners[0]].e,n:wcWinners[0],s:getStyle(wcWinners[0])},{e:starDays[wcWinners[1]].e,n:wcWinners[1],s:getStyle(wcWinners[1])}];
+    addAI(`<strong>🏆 결승전!</strong> 최종 K-스타일을 선택하세요!`);
+    setTimeout(()=>renderWC(pair,true),300);return;
+  }
+  const pair=wcPairs[wcRound];
+  if(wcRound===0) addAI(`<strong>라운드 ${wcRound+1}</strong> — 어떤 스타일이 끌리나요?`);
+  else typeThenDo(`<strong>라운드 ${wcRound+1}</strong> — 다음 매치업!`,()=>renderWC(pair,false),600);
+  if(wcRound===0) setTimeout(()=>renderWC(pair,false),300);
+}
+function getStyle(n){return{JENNIE:'볼드 & 시크',IU:'우아함 & 내추럴',LISA:'파워풀 & 에지','V (BTS)':'아티스틱 & 무드'}[n]||''}
+function renderWC(pair,isFinal){const d=document.createElement('div');d.className='cb-wc';d.innerHTML=`<div class="cb-wc-round">${isFinal?'🏆 <span>결승전</span>':'라운드 <span>'+(wcRound+1)+'</span> / 3'}</div><div class="cb-wc-vs">${pair.map((s,i)=>`<div class="cb-wc-card" onclick="pickWC(this,${i},${isFinal})"><div class="cb-wc-card-emoji">${s.e}</div><div class="cb-wc-card-name">${s.n}</div><div class="cb-wc-card-style">${s.s}</div></div>`).join('')}</div>`;chatBody.appendChild(d);scrollChat()}
+
+window.pickWC=function(el,idx,isFinal){
+  const cards=el.parentElement.children;
+  for(let c of cards)c.style.opacity='.4';
+  el.style.opacity='1';el.style.borderColor='var(--blue)';el.style.background='#EEF2FF';
+  const pair=isFinal?[{n:wcWinners[0]},{n:wcWinners[1]}]:wcPairs[wcRound];
+  const picked=pair[idx].n;
+  if(isFinal){
+    starResult=picked;addUser(picked+'!');
+    setTimeout(()=>typeThenDo(`<strong>${picked}</strong> 스타일로 결정! ${starDays[picked].e} 맞춤 K-Day를 설계할게요...`,()=>showMapResult(),1000),500);
+  }else{wcWinners.push(picked);addUser(picked);wcRound++;setTimeout(()=>nextWCRound(),600)}
+}
+
+function showMapResult(){
+  const data=starDays[starResult];
+  if(!data){starResult='JENNIE';showMapResult();return}
+  addTyping();
+  setTimeout(()=>{
+    removeTyping();
+    addAI(`<strong>${starResult} 스타일 K-Day</strong>가 완성됐어요! ${data.e}`);
+    setTimeout(()=>{
+      const d=document.createElement('div');d.className='cb-map';
+      const pins=data.pins.map(p=>`<div class="map-pin" style="left:${p.x}%;top:${p.y}%"><div class="map-pin-dot" style="background:${p.bg}">${p.icon}</div><div class="map-pin-label">${p.l}</div></div>`).join('');
+      const pts=data.pins.map(p=>({x:p.x*2.8,y:p.y*1.8}));
+      let path='M'+pts.map(p=>`${p.x},${p.y}`).join(' L');
+      d.innerHTML=`<div class="cb-map-card"><div class="cb-map-visual"><svg class="map-route" viewBox="0 0 280 180" fill="none"><path d="${path}" stroke="#2B5CFF" stroke-width="2" stroke-dasharray="6 4" opacity=".4"/></svg>${pins}</div><div class="cb-map-timeline"><div class="cb-map-title"><span class="cb-map-title-emoji">${data.e}</span><h3>${starResult} 스타일 K-Day</h3><span>· ${data.d}</span></div>${data.items.map(it=>`<div class="mt-item"><div class="mt-time"><div class="mt-time-h">${it.t}</div><div class="mt-dot"></div></div><div class="mt-content"><div class="mt-name">${it.n}</div><div class="mt-desc">${it.d}</div>${it.tag?`<span class="mt-tag">${it.tag}</span>`:''}</div></div>`).join('')}</div><div class="cb-map-cta"><button class="cb-map-book" onclick="bookKDay('${starResult}')">이 K-Day 예약하기 — ₩249,000부터</button><div style="display:flex;gap:8px"><button class="cb-map-retry" style="flex:1" onclick="saveKDay('${starResult}',this)">♡ 저장하기</button><button class="cb-map-retry" style="flex:1" onclick="retryChat()">🔄 다시 해보기</button></div></div></div>`;
+      chatBody.appendChild(d);scrollChat();
+    },400);
+  },1200);
+}
+window.retryChat=function(){chatBody.innerHTML='';chatStep=0;wcRound=0;wcWinners=[];setTimeout(()=>runStep(),300)}
+
+// Save K-Day result
+let savedKDays=[];
+let bookedKDays=[];
+
+window.saveKDay=function(star,btn){
+  if(savedKDays.find(s=>s.name===star)){btn.innerHTML='♥ 저장됨';btn.style.color='var(--coral)';return}
+  const data=starDays[star];
+  savedKDays.push({name:star+' 스타일 K-Day',emoji:data.e,desc:data.d,price:'₩249,000',label:'AI 추천 K-Day',items:data.items.map(i=>i.n).join(' → ')});
+  btn.innerHTML='♥ 저장됨';btn.style.color='var(--coral)';
+}
+
+window.bookKDay=function(star){
+  const data=starDays[star];
+  const today=new Date();
+  const dateStr=`${today.getFullYear()}.${String(today.getMonth()+1).padStart(2,'0')}.${String(today.getDate()).padStart(2,'0')}`;
+  bookedKDays.push({name:star+' 스타일 K-Day',emoji:data.e,desc:data.d,price:'₩249,000',date:dateStr,status:'예약 완료'});
+  closeChat();
+  setTimeout(()=>{alert('🎉 예약이 완료되었어요!\n마이페이지에서 예약 내역을 확인하세요.')},300);
+}
+
+function closeMyPage(){document.getElementById('myScreen').classList.remove('open')}
+
+function renderBookings(){
+  const empty=document.getElementById('bookingEmpty');
+  const items=document.getElementById('bookingItems');
+  if(bookedKDays.length===0){empty.style.display='block';items.style.display='none';return}
+  empty.style.display='none';items.style.display='flex';
+  items.innerHTML=bookedKDays.map(b=>`
+    <div style="background:var(--wh);border-radius:16px;padding:16px;border:1px solid rgba(0,0,0,.04)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <span style="font-size:.65rem;font-weight:700;color:var(--green);background:#F0FDF4;padding:3px 10px;border-radius:100px">${b.status}</span>
+        <span style="font-size:.72rem;color:var(--lt)">${b.date}</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+        <span style="font-size:1.2rem">${b.emoji}</span>
+        <span style="font-size:.95rem;font-weight:700;color:var(--bk)">${b.name}</span>
+      </div>
+      <div style="font-size:.76rem;color:var(--lt);margin-bottom:8px">${b.desc}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid var(--bd)">
+        <span style="font-size:.95rem;font-weight:700;color:var(--bk)">${b.price}</span>
+        <span style="font-size:.75rem;color:var(--blue);font-weight:700;cursor:pointer">상세보기 ›</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+// Saved page update to include K-Day results
+function openSaved(){
+  closeAllScreens();
+  setTimeout(()=>{
+    document.getElementById('savedScreen').classList.add('open');
+    const list=document.getElementById('savedItems');
+    const empty=document.getElementById('savedEmpty');
+    const allSaved=[];
+    // From packages
+    document.querySelectorAll('.pkg-save').forEach(btn=>{
+      if(btn.textContent==='♥'){
+        const card=btn.closest('.pkg');
+        if(card){
+          allSaved.push({
+            name:card.querySelector('.pkg-name').textContent,
+            price:card.querySelector('.pkg-price')?.textContent||'',
+            label:card.querySelector('.pkg-label')?.textContent||'',
+            items:card.querySelector('.pkg-items')?.textContent||''
+          });
+        }
+      }
+    });
+    // From AI/K-Star results
+    savedKDays.forEach(s=>allSaved.push(s));
+    if(allSaved.length===0){empty.style.display='flex';list.style.display='none';return}
+    empty.style.display='none';list.style.display='flex';
+    list.innerHTML=allSaved.map(s=>`
+      <div style="background:var(--wh);border-radius:16px;padding:16px;border:1px solid rgba(0,0,0,.04)">
+        <div style="font-size:.68rem;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">${s.label||''}</div>
+        <div style="font-size:.95rem;font-weight:700;color:var(--bk);margin-bottom:4px">${s.emoji||''} ${s.name}</div>
+        <div style="font-size:.76rem;color:var(--lt);margin-bottom:8px">${s.items||''}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid var(--bd)">
+          <span style="font-size:.95rem;font-weight:700;color:var(--bk)">${s.price||''}</span>
+          <span style="font-size:.75rem;color:var(--coral);font-weight:700">♥ 저장됨</span>
+        </div>
+      </div>
+    `).join('');
+  },50);
+}
+
+function closeAllScreens(){
+  ['savedScreen','chatScreen','myScreen','listingScreen','vlogScreen','vlogEventScreen','detailScreen'].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.remove('open')});
+}
+function closeSaved(){document.getElementById('savedScreen').classList.remove('open')}
+function closeListing(){document.getElementById('listingScreen').classList.remove('open')}
+function closeVlogs(){document.getElementById('vlogScreen').classList.remove('open')}
+function closeVlogEvent(){document.getElementById('vlogEventScreen').classList.remove('open')}
+function showHome(){closeAllScreens()}
+
+function openVlogEvent(){
+  closeAllScreens();
+  setTimeout(()=>{document.getElementById('vlogEventScreen').classList.add('open')},50);
+}
+
+function openVlogs(){
+  closeAllScreens();
+  setTimeout(()=>{document.getElementById('vlogScreen').classList.add('open')},50);
+}
+
+function openListing(tab){
+  closeAllScreens();
+  setTimeout(()=>{
+    document.getElementById('listingScreen').classList.add('open');
+    const tabs=document.querySelectorAll('#lsTabs .ls-tab');
+    tabs.forEach(t=>t.classList.remove('act'));
+    let target=tabs[0];
+    if(tab){
+      const found=[...tabs].find(t=>t.dataset.tab===tab);
+      if(found) target=found;
+    }
+    target.classList.add('act');
+    target.click();
+  },50);
+}
+function openMyPage(){
+  closeAllScreens();
+  setTimeout(()=>{document.getElementById('myScreen').classList.add('open');renderBookings()},50);
+}
+
+// Listing tabs - filter by category
+document.querySelectorAll('#lsTabs .ls-tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('#lsTabs .ls-tab').forEach(x=>x.classList.remove('act'));
+  t.classList.add('act');
+  const tab=t.dataset.tab;
+  const cards=document.querySelectorAll('#lsList .ls-card');
+  let count=0;
+  cards.forEach(c=>{
+    const cat=c.dataset.cat||'';
+    const isPop=c.dataset.pop;
+    const isNew=c.dataset.new;
+    let show=false;
+    if(tab==='전체') show=true;
+    else if(tab==='인기 패키지') show=!!isPop;
+    else if(tab==='NEW') show=!!isNew;
+    else show=cat===tab;
+    c.style.display=show?'flex':'none';
+    if(show)count++;
+  });
+  const countEl=document.querySelector('.ls-count-num');
+  if(countEl) countEl.textContent=`전체 ${count}개`;
+}));
+// Listing filters
+document.querySelectorAll('.ls-filter').forEach(f=>f.addEventListener('click',()=>f.classList.toggle('act')));
+// Listing hearts
+document.querySelectorAll('.ls-card-heart').forEach(h=>h.addEventListener('click',e=>{
+  e.stopPropagation();
+  h.textContent=h.textContent==='🤍'?'❤️':'🤍';
+}));
+
+// Home keyword filter
+function filterHome(keyword){
+  document.querySelectorAll('#homeKwScroll .kw-pill').forEach(p=>{
+    p.classList.remove('hot');
+    p.style.background='';p.style.color='';p.style.borderColor='';
+  });
+  event.target.closest('.kw-pill').classList.add('hot');
+  const items=document.querySelectorAll('.items .item');
+  items.forEach(item=>{
+    if(keyword==='all'){item.style.display='flex';return}
+    const name=item.querySelector('.item-name').textContent;
+    const cat=item.querySelector('.item-cat').textContent;
+    const match=(name+cat).includes(keyword);
+    item.style.display=match?'flex':'none';
+  });
+}
+
+// Detail page
+function openDetail(type,name,price,emoji,sub1,sub2,label,desc){
+  closeAllScreens();
+  setTimeout(()=>{
+    document.getElementById('detailScreen').classList.add('open');
+    document.getElementById('detailTopName').textContent=name;
+    document.getElementById('detailTopSub').textContent=label;
+    document.getElementById('detailPriceVal').textContent=price;
+    document.getElementById('detailPriceLabel').textContent=type==='pkg'?'패키지 가격':'체험 가격';
+    document.getElementById('detailHeart').textContent='🤍';
+    const body=document.getElementById('detailBody');
+    const isPkg=type==='pkg';
+    body.innerHTML=`
+      <div style="height:220px;display:flex;align-items:center;justify-content:center;font-size:5rem;background:linear-gradient(135deg,${isPkg?'#dbeafe,#fce7f3':'#ede9fe,#d1fae5'})">${emoji}</div>
+      <div style="padding:20px">
+        ${isPkg?`<div style="display:inline-block;padding:4px 12px;border-radius:100px;font-size:.7rem;font-weight:700;background:var(--blue);color:#fff;margin-bottom:10px">ONE DAY 패키지</div>`:`<div style="font-size:.75rem;font-weight:700;color:var(--blue);text-transform:uppercase;margin-bottom:6px">${sub1}</div>`}
+        <h2 style="font-size:1.25rem;font-weight:800;color:var(--bk);margin-bottom:6px;letter-spacing:-.5px">${name}</h2>
+        <div style="font-size:.82rem;color:var(--lt);margin-bottom:16px">${sub2}</div>
+        ${isPkg?`<div style="display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap">${sub1.split(' → ').map(s=>`<span style="padding:6px 12px;border-radius:100px;font-size:.75rem;font-weight:600;background:var(--bg);border:1px solid var(--bd);color:var(--sub)">${s.trim()}</span>`).join('')}</div>`:''}
+        <div style="font-size:.95rem;font-weight:800;color:var(--bk);margin-bottom:10px">소개</div>
+        <div style="font-size:.85rem;color:var(--sub);line-height:1.7;margin-bottom:24px">${desc}</div>
+        <div style="font-size:.95rem;font-weight:800;color:var(--bk);margin-bottom:10px">포함 사항</div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:24px">
+          <div style="display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--tx)"><span style="color:var(--green)">✓</span> ${isPkg?'전 과정 가이드 동행':'전문가 1:1 진행'}</div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--tx)"><span style="color:var(--green)">✓</span> ${isPkg?'이동 교통편 포함':'체험 재료/도구 포함'}</div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--tx)"><span style="color:var(--green)">✓</span> 영어 가이드 가능</div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--tx)"><span style="color:var(--green)">✓</span> 무료 취소 (24시간 전)</div>
+        </div>
+        <div style="font-size:.95rem;font-weight:800;color:var(--bk);margin-bottom:10px">리뷰</div>
+        <div style="background:var(--wh);border-radius:14px;padding:14px;border:1px solid rgba(0,0,0,.04);margin-bottom:12px">
+          <div style="font-size:.82rem;font-weight:600;color:var(--bk);margin-bottom:4px">"정말 최고의 경험이었어요!"</div>
+          <div style="font-size:.72rem;color:var(--lt)">Sarah M. · New York · ★★★★★</div>
+        </div>
+        <div style="background:var(--wh);border-radius:14px;padding:14px;border:1px solid rgba(0,0,0,.04)">
+          <div style="font-size:.82rem;font-weight:600;color:var(--bk);margin-bottom:4px">"친구들한테 꼭 추천할 거예요"</div>
+          <div style="font-size:.72rem;color:var(--lt)">Jake T. · LA · ★★★★★</div>
+        </div>
+      </div>
+    `;
+  },50);
+}
+function closeDetail(){document.getElementById('detailScreen').classList.remove('open')}
+function toggleDetailHeart(){const h=document.getElementById('detailHeart');h.textContent=h.textContent==='🤍'?'❤️':'🤍'}
+</script>
+</body>
+</html>
